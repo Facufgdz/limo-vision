@@ -1,11 +1,20 @@
-# Detector de Códigos QR con OpenCV
+# Sistema de Visión Artificial LIMO
 
-Este proyecto utiliza Python y la librería OpenCV para detectar y decodificar códigos QR en tiempo real utilizando la cámara de tu computadora.
+Este proyecto utiliza Python y OpenCV para realizar diversas tareas de visión artificial en tiempo real.
+
+## Características
+
+- **Detección de Marcadores**: Identifica códigos QR, ArUco y AprilTags.
+- **YOLO + Segmentación OpenCV**: Utiliza YOLO para localizar objetos y OpenCV para encontrar sus contornos exactos.
+- **Medición de Dimensiones**: Calcula el ancho y largo real (en cm) de los objetos detectados.
+- **Estimación de Distancia**: Calcula a qué distancia se encuentra el objeto de la cámara.
+- **Sistema Integrado**: Ejecuta todas las detecciones y mediciones de forma simultánea.
 
 ## Requisitos
 
 - Python 3.x
 - Cámara web funcional
+- Dependencias en `requirements.txt` (`opencv-python`, `numpy`, `ultralytics`)
 
 ## Instalación
 
@@ -21,5 +30,10 @@ Ejecuta el script principal:
 python detect_qr_opencv.py
 ```
 
-- Cuando se detecte un QR, se dibujará un recuadro verde y se mostrará el contenido.
-- Presiona la tecla **'q'** para cerrar la aplicación.
+### Opciones del Menú:
+1. **Marcadores**: Solo QR, ArUco y AprilTags.
+2. **Imagen**: Procesa una imagen estática para buscar marcadores.
+3. **Sistema Integrado**: **YOLO + Medidas + QR**. (Muestra contornos, dimensiones y distancia).
+4. **Salir**.
+
+- Presiona la tecla **'q'** para cerrar la ventana de la cámara o salir del programa.

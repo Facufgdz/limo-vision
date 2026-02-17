@@ -2,7 +2,11 @@ import cv2
 import os
 import sys
 import numpy as np
-import color_detection  # Importamos el nuevo módulo
+try:
+    import main_vision
+except ImportError:
+    main_vision = None
+import distance_utils # Cambiado de color_detection
 
 def detect_markers(frame):
     """Detecta QR, ArUco y AprilTags en un frame y dibuja los resultados."""
@@ -80,7 +84,7 @@ def main():
         print("\n--- SISTEMA DE VISIÓN ARTIFICIAL ---")
         print("1. Marcadores (QR, ArUco, AprilTag) - Cámara")
         print("2. Marcadores (QR, ArUco, AprilTag) - Imagen")
-        print("3. Detección de Colores y Distancia - Cámara")
+        print("3. Sistema Integrado (QR + YOLO + Medidas) - Cámara")
         print("4. Salir")
         
         opcion = input("Seleccione una opción (1-4): ")
@@ -90,7 +94,10 @@ def main():
         elif opcion == '2':
             process_image()
         elif opcion == '3':
-            color_detection.main()
+            if main_vision:
+                main_vision.main()
+            else:
+                print("Error: No se pudo cargar el sistema integrado.")
         elif opcion == '4':
             print("Saliendo...")
             break
